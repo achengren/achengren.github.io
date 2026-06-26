@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
 
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -150,6 +150,9 @@
           <div id="notes-filters" class="notes-filters"></div>
           <div class="notes-grid" id="notes-container">
           </div>
+          <noscript>
+            <p>JavaScript is required to load notes.</p>
+          </noscript>
         </div>
       </section>
 
@@ -162,6 +165,9 @@
           <h2 class="block-title">Collections</h2>
         </div>
         <div class="block-body" id="collections-container">
+          <noscript>
+            <p>JavaScript is required to load collections.</p>
+          </noscript>
         </div>
       </section>
 

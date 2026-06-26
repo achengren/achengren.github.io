@@ -229,6 +229,7 @@
       filter.setNotes(notes);
     } catch (e) {
       console.error('Failed to load notes:', e);
+      gridEl.innerHTML = '<p>Failed to load notes. Please try refreshing the page.</p>';
     }
   })();
 
