@@ -25,12 +25,13 @@
         <nav class="sidebar-nav">
           <a href="#about" class="sidebar-link active">👋 About</a>
           <a href="#works" class="sidebar-link">💼 Works</a>
+          <a href="#notes" class="sidebar-link">📝 Notes</a>
+          <a href="#collections" class="sidebar-link">🗂️ Collections</a>
           <a href="#contact" class="sidebar-link">✉️ Contact</a>
         </nav>
         <div class="sidebar-footer">
           <a href="https://github.com/achengren" target="_blank" rel="noopener" class="sidebar-social">GitHub</a>
           <a href="mailto:achengren@yeah.net" class="sidebar-social">achengren@yeah.net</a>
-          <a href="mailto:imachengren@stu.pku.edu.cn" class="sidebar-social">PKU Email</a>
         </div>
       </div>
     </aside>
@@ -136,6 +137,36 @@
 
       <div class="divider section-divider"></div>
 
+      <!-- Notes -->
+      <section id="notes" class="page-block">
+        <div class="block-header">
+          <span class="block-emoji">📝</span>
+          <h2 class="block-title">Notes</h2>
+        </div>
+        <div class="block-body">
+          <p>
+            A curated selection of my reading notes, synced from Notion.
+          </p>
+          <div id="notes-filters" class="notes-filters"></div>
+          <div class="notes-grid" id="notes-container">
+          </div>
+        </div>
+      </section>
+
+      <div class="divider section-divider"></div>
+
+      <!-- Collections -->
+      <section id="collections" class="page-block">
+        <div class="block-header">
+          <span class="block-emoji">🗂️</span>
+          <h2 class="block-title">Collections</h2>
+        </div>
+        <div class="block-body" id="collections-container">
+        </div>
+      </section>
+
+      <div class="divider section-divider"></div>
+
       <!-- Contact -->
       <section id="contact" class="page-block">
         <div class="block-header">
@@ -155,10 +186,10 @@
               <span class="contact-emoji">🏫</span>
               <span>imachengren@stu.pku.edu.cn</span>
             </a>
-            <a href="https://github.com/achengren" target="_blank" rel="noopener" class="contact-item">
-              <span class="contact-emoji">🔗</span>
-              <span>GitHub</span>
-            </a>
+            <span class="contact-item">
+              <span class="contact-emoji">💬</span>
+              <span>WeChat: acr_goforpku</span>
+            </span>
           </div>
         </div>
       </section>
