@@ -296,12 +296,6 @@ def aux_css():
     return "".join(rules)
 
 
-def vault_uri():
-    # WSL 下 /mnt/c/... 需转回 Windows 盘符路径，否则「打开工作目录」链接失效
-    m = re.match(r"^/mnt/([a-z])/(.*)$", str(VAULT))
-    if m:
-        return "file:///" + m.group(1).upper() + ":/" + m.group(2)
-    return VAULT.as_uri()
 
 
 def render():
@@ -324,7 +318,6 @@ def render():
            .replace("__DATA__", payload)
            .replace("__TIME__", now)
            .replace("__COUNT__", str(stats["total"]))
-           .replace("__VAULT_URI__", vault_uri())
            .replace("__AUXCSS__", aux_css()))
     OUT.write_text(doc, encoding="utf-8")
     print(f"生成完成：{OUT}")
@@ -447,7 +440,7 @@ main{max-width:1240px;margin:0 auto;padding:36px 32px 60px;flex:1;width:100%;box
 <main id="main"></main>
 <footer class="site-foot">
   <span>数据来源：Edge 收藏夹栏 · __COUNT__ 条链接</span>
-  <span><a href="__VAULT_URI__" title="打开工作目录">打开工作目录</a> · 更新于 __TIME__</span>
+  <span>更新于 __TIME__</span>
 </footer>
 <script>
 const DATA = __DATA__;
