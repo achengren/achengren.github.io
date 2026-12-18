@@ -122,4 +122,10 @@ def main():
     print(f'Wrote {len(notes)} notes to {OUTPUT}')
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (Exception, SystemExit) as error:
+        if os.getenv('GITHUB_ACTIONS'):
+            message = str(error).replace('%', '%25').replace(chr(10), '%0A').replace(chr(13), '%0D')
+            print(f'::error::{message}')
+        raise
