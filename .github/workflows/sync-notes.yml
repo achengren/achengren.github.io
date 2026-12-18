@@ -2,28 +2,39 @@ name: Sync Notion Notes
 
 on:
   schedule:
-    - cron: '37 7 * * *'  # daily at 07:37 UTC
+    - cron: '17 */2 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch-notes.py'
+      - '.github/workflows/sync-notes.yml'
+
+concurrency:
+  group: sync-notion-notes
+  cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
-
       - name: Fetch notes from Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_ROOT_PAGE_ID: ${{ vars.NOTION_ROOT_PAGE_ID }}
         run: python3 scripts/fetch-notes.py
-
-      - name: Commit and push if changed
+      - name: Publish changed notes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if ! git diff --quiet assets/data/notes.json; then
-            git config user.name 'github-actions[bot]'
-            git config user.email 'github-actions[bot]@users.noreply.github.com'
-            git add assets/data/notes.json
-            git commit -m 'Sync notes from Notion'
-            git push
-          fi
+          if git diff --quiet -- assets/data/notes.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/data/notes.json
+          git commit -m 'Sync notes from Notion'
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -161,6 +161,7 @@ strong {
 }
 
 .main {
+  min-width: 0;
   margin-left: var(--sidebar-width);
   flex: 1;
   padding: 0 3rem 3rem;
@@ -295,9 +296,7 @@ section[id] {
   color: var(--color-text);
 }
 
-.block-body {
-  padding-left: 2rem;
-}
+
 
 .block-body p {
   font-size: var(--text-base);
@@ -381,9 +380,11 @@ section[id] {
 /* ============================================
    Gallery View (Works)
    ============================================ */
-.gallery {
+.gallery,
+.notes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  max-width: 57rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -402,7 +403,8 @@ section[id] {
 
 .gallery-cover {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  max-height: 12rem;
   position: relative;
   overflow: hidden;
 }
@@ -491,88 +493,15 @@ section[id] {
   font-weight: 500;
 }
 
-.notes-dropdown {
-  position: relative;
-  min-width: 120px;
-}
-
-.notes-dropdown-trigger {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
-  padding: 0.25rem 1.75rem 0.25rem 0.625rem;
-  cursor: pointer;
-  width: 100%;
-  text-align: left;
-  transition: background var(--transition), border-color var(--transition);
-  position: relative;
-}
-
-.notes-dropdown-trigger::after {
-  content: '';
-  position: absolute;
-  right: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid var(--color-text-tertiary);
-}
-
-.notes-dropdown-trigger:hover {
-  background: var(--color-bg-hover);
-  border-color: var(--color-border-strong);
-}
-
-.notes-dropdown-menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin-top: 4px;
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  z-index: 20;
-  padding: 0.25rem 0;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.12s ease, transform 0.12s ease;
-}
-
-.notes-dropdown.open .notes-dropdown-menu {
-  display: block;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.notes-dropdown-option {
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  padding: 0.375rem 0.75rem;
-  cursor: pointer;
-  transition: background var(--transition), color var(--transition);
-}
-
-.notes-dropdown-option:hover {
-  background: var(--color-bg-hover);
+.notes-filters select {
+  font: inherit;
   color: var(--color-text);
-}
-
-.notes-dropdown-option.selected {
-  color: var(--color-text);
-  font-weight: 600;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  padding: 0.25rem 0.5rem;
 }
 
 .notes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 0.5rem;
   margin-top: 0.5rem;
 }
 
@@ -624,9 +553,23 @@ section[id] {
   margin-left: auto;
 }
 
-@media (max-width: 768px) {
+.page-block {
+  container-type: inline-size;
+}
+
+@container (max-width: 48rem) {
+  .gallery,
   .notes-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 38rem;
+  }
+}
+
+@container (max-width: 32rem) {
+  .gallery,
+  .notes-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 20rem;
   }
 }
 
@@ -679,7 +622,7 @@ a.contact-item:hover {
 /* ============================================
    Mobile
    ============================================ */
-@media (max-width: 768px) {
+@media (max-width: 60rem) {
   .site-wrap {
     flex-direction: column;
   }
@@ -743,9 +686,7 @@ a.contact-item:hover {
     font-size: var(--text-2xl);
   }
 
-  .block-body {
-    padding-left: 0;
-  }
+
 
   .block-title {
     font-size: var(--text-xl);
@@ -779,7 +720,7 @@ a.contact-item:hover {
   border: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 60rem) {
   .app-frame {
     height: calc(100vh - 120px);
   }

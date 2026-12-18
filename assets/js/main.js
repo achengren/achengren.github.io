@@ -15,119 +15,55 @@
 
     setNotes(notes) {
       this.notes = notes;
-      this.render();
-    }
-
-    renderFilters() {
-      const types = [...new Set(this.notes.map(n => n.type).filter(Boolean))];
-      const ratings = [...new Set(this.notes.map(n => n.rating).filter(Boolean))];
-
-      let html = '';
-
-      html += '<label class="notes-filter-label">Type</label>';
-      html += '<div class="notes-dropdown" data-filter="type">';
-      html += `<button class="notes-dropdown-trigger">${this.activeType || 'All'}</button>`;
-      html += '<div class="notes-dropdown-menu">';
-      html += `<div class="notes-dropdown-option${this.activeType === null ? ' selected' : ''}" data-value="">All</div>`;
-      for (const t of types) {
-        const sel = this.activeType === t ? ' selected' : '';
-        html += `<div class="notes-dropdown-option${sel}" data-value="${t}">${t}</div>`;
+      this.filterEl.replaceChildren();
+      for (const [key, labelText] of [['type', 'Type'], ['rating', 'Rating']]) {
+        const label = document.createElement('label');
+        label.className = 'notes-filter-label';
+        label.textContent = labelText + ' ';
+        const select = document.createElement('select');
+        select.add(new Option('All', ''));
+        for (const value of new Set(notes.map(note => note[key]).filter(Boolean))) {
+          select.add(new Option(value, value));
+        }
+        select.addEventListener('change', () => {
+          if (key === 'type') this.activeType = select.value;
+          else this.activeRating = select.value;
+          this.renderGrid();
+        });
+        label.append(select);
+        this.filterEl.append(label);
       }
-      html += '</div></div>';
-
-      html += '<label class="notes-filter-label">Rating</label>';
-      html += '<div class="notes-dropdown" data-filter="rating">';
-      html += `<button class="notes-dropdown-trigger">${this.activeRating || 'All'}</button>`;
-      html += '<div class="notes-dropdown-menu">';
-      html += `<div class="notes-dropdown-option${this.activeRating === null ? ' selected' : ''}" data-value="">All</div>`;
-      for (const r of ratings) {
-        const sel = this.activeRating === r ? ' selected' : '';
-        html += `<div class="notes-dropdown-option${sel}" data-value="${r}">${r}</div>`;
-      }
-      html += '</div></div>';
-
-      this.filterEl.innerHTML = html;
+      this.renderGrid();
     }
 
     renderGrid() {
-      const filtered = this.notes.filter(n => {
-        if (this.activeType && n.type !== this.activeType) return false;
-        if (this.activeRating && n.rating !== this.activeRating) return false;
-        return true;
-      });
-
-      if (!filtered.length) {
-        this.gridEl.innerHTML = '<p>No notes match the selected filters.</p>';
-        return;
-      }
-
-      let html = '';
-      for (const note of filtered) {
-        const typeBadge = note.type ? `<span class="note-type-badge">${note.type}</span>` : '';
-        const rating = note.rating ? `<span class="note-rating">${note.rating}</span>` : '';
-        const date = note.date ? `<span class="note-date">${note.date}</span>` : '';
-
-        html += `
-          <a href="${note.url}" class="note-card" target="_blank" rel="noopener">
-            <h3 class="note-title">${note.title}</h3>
-            <div class="note-meta">
-              ${typeBadge}
-              ${rating}
-              ${date}
-            </div>
-          </a>`;
-      }
-      this.gridEl.innerHTML = html;
-    }
-
-    render() {
-      this.renderFilters();
-      this.renderGrid();
-      this.bindEvents();
-    }
-
-    bindEvents() {
-      // Toggle dropdown
-      this.filterEl.querySelectorAll('.notes-dropdown-trigger').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const dropdown = btn.parentElement;
-          const isOpen = dropdown.classList.contains('open');
-
-          // Close all others first
-          this.filterEl.querySelectorAll('.notes-dropdown.open').forEach(d => d.classList.remove('open'));
-
-          if (!isOpen) {
-            dropdown.classList.add('open');
-          }
-        });
-      });
-
-      // Select option
-      this.filterEl.querySelectorAll('.notes-dropdown-option').forEach(opt => {
-        opt.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const dropdown = opt.closest('.notes-dropdown');
-          const filter = dropdown.dataset.filter;
-          const value = opt.dataset.value;
-
-          if (filter === 'type') {
-            this.activeType = value || null;
-          } else if (filter === 'rating') {
-            this.activeRating = value || null;
-          }
-
-          this.render();
-        });
-      });
-
-      // Global click-away to close dropdowns
-      this._clickAway = (e) => {
-        if (!this.filterEl.contains(e.target)) {
-          this.filterEl.querySelectorAll('.notes-dropdown.open').forEach(d => d.classList.remove('open'));
+      this.gridEl.replaceChildren();
+      for (const note of this.notes) {
+        if (this.activeType && note.type !== this.activeType) continue;
+        if (this.activeRating && note.rating !== this.activeRating) continue;
+        const card = document.createElement('a');
+        card.className = 'note-card';
+        card.href = note.url;
+        card.target = '_blank';
+        card.rel = 'noopener';
+        const title = document.createElement('h3');
+        title.className = 'note-title';
+        title.textContent = note.title;
+        const meta = document.createElement('div');
+        meta.className = 'note-meta';
+        for (const [key, className] of [['type', 'note-type-badge'], ['rating', 'note-rating'], ['date', 'note-date']]) {
+          if (!note[key]) continue;
+          const value = document.createElement('span');
+          value.className = className;
+          value.textContent = note[key];
+          meta.append(value);
         }
-      };
-      document.addEventListener('click', this._clickAway);
+        card.append(title, meta);
+        this.gridEl.append(card);
+      }
+      if (!this.gridEl.childElementCount) {
+        this.gridEl.textContent = 'No notes match the selected filters.';
+      }
     }
   }
 
