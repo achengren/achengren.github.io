@@ -21,7 +21,7 @@ jobs:
       contents: write
       pages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Fetch notes from Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
