@@ -335,13 +335,15 @@ HTML_TPL = r'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
 <title>收藏导航</title>
+<script src="../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../assets/css/theme.css">
 <style>
 :root{
-  --accent:#2383e2;
+  --accent:var(--color-accent);
   --rail:260px;
-  --text:#1a1a1a; --text-muted:#6b6b6b; --text-subtle:#9b9b9b;
-  --bg:#ffffff; --bg-soft:#f7f7f5; --bg-cool:#f1f1f0; --bg-white:#ffffff;
-  --border:#e9e9e7; --border-strong:#d9d9d7; --tile:#d9d9d7;
+  --text:var(--color-text); --text-muted:var(--color-text-secondary); --text-subtle:var(--color-text-tertiary);
+  --bg:var(--color-bg); --bg-soft:var(--color-bg-secondary); --bg-cool:var(--color-bg-hover); --bg-white:var(--color-bg);
+  --border:var(--color-border); --border-strong:var(--color-border-strong); --tile:var(--color-border);
   --shadow:0 1px 3px rgba(0,0,0,0.04);
   --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','HarmonyOS Sans SC',sans-serif;
   --font-mono:ui-monospace,'SF Mono',Consolas,'JetBrains Mono',monospace;

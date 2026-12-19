@@ -4,90 +4,91 @@
   // ============================================================
   // Notes — loaded from assets/data/notes.json
   // ============================================================
-  class NotesFilter {
-    constructor(filterEl, gridEl) {
-      this.filterEl = filterEl;
-      this.gridEl = gridEl;
-      this.notes = [];
-      this.activeType = null;
-      this.activeRating = null;
-    }
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    el.textContent = text;
+    return el;
+  }
 
-    setNotes(notes) {
-      this.notes = notes;
-      this.filterEl.replaceChildren();
-      for (const [key, labelText] of [['type', 'Type'], ['rating', 'Rating']]) {
-        const label = document.createElement('label');
-        label.className = 'notes-filter-label';
-        label.textContent = labelText + ' ';
-        const select = document.createElement('select');
-        select.add(new Option('All', ''));
-        for (const value of new Set(notes.map(note => note[key]).filter(Boolean))) {
-          select.add(new Option(value, value));
-        }
-        select.addEventListener('change', () => {
-          if (key === 'type') this.activeType = select.value;
-          else this.activeRating = select.value;
-          this.renderGrid();
-        });
-        label.append(select);
-        this.filterEl.append(label);
-      }
-      this.renderGrid();
+  function noteCard(note, archive) {
+    const card = document.createElement('a');
+    card.className = 'note-card';
+    card.href = note.url;
+    card.target = '_blank';
+    card.rel = 'noopener';
+    card.append(element(archive ? 'h2' : 'h3', 'note-title', note.title));
+    if (note.pinned) {
+      const pin = element('span', 'note-pin', '📌');
+      pin.title = 'Pinned to homepage';
+      pin.setAttribute('aria-label', 'Pinned to homepage');
+      card.firstElementChild.append(' ', pin);
     }
+    if (archive && note.comment) {
+      card.append(element('p', 'note-summary', note.comment));
+    }
+    const meta = document.createElement('div');
+    meta.className = 'note-meta';
+    for (const tag of note.tags || []) {
+      meta.append(element('span', 'note-tag', tag));
+    }
+    if (note.date) {
+      const date = element('time', 'note-date', note.date);
+      date.dateTime = note.date;
+      meta.append(date);
+    }
+    if (meta.childElementCount) card.append(meta);
+    return card;
+  }
 
-    renderGrid() {
-      this.gridEl.replaceChildren();
-      for (const note of this.notes) {
-        if (this.activeType && note.type !== this.activeType) continue;
-        if (this.activeRating && note.rating !== this.activeRating) continue;
-        const card = document.createElement('a');
-        card.className = 'note-card';
-        card.href = note.url;
-        card.target = '_blank';
-        card.rel = 'noopener';
-        const title = document.createElement('h3');
-        title.className = 'note-title';
-        title.textContent = note.title;
-        const meta = document.createElement('div');
-        meta.className = 'note-meta';
-        for (const [key, className] of [['type', 'note-type-badge'], ['rating', 'note-rating'], ['date', 'note-date']]) {
-          if (!note[key]) continue;
-          const value = document.createElement('span');
-          value.className = className;
-          value.textContent = note[key];
-          meta.append(value);
-        }
-        card.append(title, meta);
-        this.gridEl.append(card);
-      }
-      if (!this.gridEl.childElementCount) {
-        this.gridEl.textContent = 'No notes match the selected filters.';
-      }
-    }
+  function archiveSelect(container, name, options) {
+    const label = element('label', '', name + ' ');
+    const select = document.createElement('select');
+    select.add(new Option('All', ''));
+    for (const value of options) select.add(new Option(value, value));
+    label.append(select);
+    container.append(label);
+    return select;
   }
 
   (async () => {
-    const filterEl = document.getElementById('notes-filters');
-    const gridEl = document.getElementById('notes-container');
-    if (!filterEl || !gridEl) return;
-
-    const filter = new NotesFilter(filterEl, gridEl);
-
+    const grid = document.getElementById('notes-container');
+    if (!grid) return;
     try {
-      const res = await fetch('assets/data/notes.json');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const notes = await res.json();
-
-      if (!notes.length) {
-        gridEl.innerHTML = '<p>No notes yet.</p>';
+      const response = await fetch(grid.dataset.source);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const notes = await response.json();
+      const archive = grid.hasAttribute('data-archive');
+      function render(visible) {
+        grid.replaceChildren(...visible.map(note => noteCard(note, archive)));
+        if (!visible.length) {
+          grid.textContent = notes.length ? 'No notes match these filters.' : 'No notes yet.';
+        }
+      }
+      if (!archive || !notes.length) {
+        const pinned = notes.filter(note => note.pinned)
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        render(archive ? [] : pinned.slice(0, 3));
+        if (!archive && notes.length && !pinned.length) {
+          grid.textContent = 'No pinned notes yet.';
+        }
         return;
       }
-
-      filter.setNotes(notes);
-    } catch (e) {
-      console.error('Failed to load notes:', e);
-      gridEl.innerHTML = '<p>Failed to load notes. Please try refreshing the page.</p>';
+      const controls = document.getElementById('archive-filters');
+      const tags = new Set(notes.flatMap(note => note.tags || []));
+      const years = new Set(notes.map(note => note.date?.slice(0, 4)).filter(Boolean));
+      const tag = archiveSelect(controls, 'Tag', [...tags].sort());
+      const year = archiveSelect(controls, 'Year', [...years].sort().reverse());
+      controls.addEventListener('change', () => {
+        render(notes.filter(note =>
+          (!tag.value || note.tags?.includes(tag.value)) &&
+          (!year.value || note.date?.startsWith(year.value))
+        ));
+      });
+      render(notes);
+    } catch (error) {
+      console.error('Failed to load notes:', error);
+      grid.textContent = 'Failed to load notes. Please try refreshing the page.';
     }
   })();
 

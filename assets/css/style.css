@@ -2,15 +2,6 @@
    Notion-style Design Tokens
    ============================================ */
 :root {
-  --color-bg: #ffffff;
-  --color-bg-hover: #f1f1f0;
-  --color-bg-secondary: #f7f7f5;
-  --color-text: #1a1a1a;
-  --color-text-secondary: #6b6b6b;
-  --color-text-tertiary: #9b9b9b;
-  --color-border: #e9e9e7;
-  --color-border-strong: #d9d9d7;
-
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --text-xs: 0.75rem;
@@ -74,21 +65,34 @@ strong {
    Layout: Sidebar + Main
    ============================================ */
 .site-wrap {
+  max-width: 84rem;
+  margin-inline: auto;
   display: flex;
   min-height: 100vh;
 }
 
+.home-layout { max-width: none; }
+.home-layout .block-body p,
+.home-layout .cover-desc { font-size: .9375rem; }
+.home-layout .gallery-desc { font-size: .84375rem; }
+.intro-copy { max-width: 66ch; margin: .8rem 0 0; font-size: .9375rem; }
+.home-layout .gallery, .home-layout .notes-grid { max-width: none; }
+
+@media (min-width: 60.001rem) {
+  .home-layout .sidebar { width: clamp(11rem, 16%, 13rem); }
+}
+
 .sidebar {
-  width: var(--sidebar-width);
+  width: min(var(--sidebar-width), 18%);
   flex-shrink: 0;
-  position: fixed;
+  align-self: flex-start;
+  position: sticky;
   top: 0;
-  left: 0;
   height: 100vh;
   padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
-  background: #f7f7f5;
+  background: var(--color-bg-secondary);
 }
 
 .sidebar-inner {
@@ -97,20 +101,6 @@ strong {
   height: 100%;
 }
 
-
-.sidebar-name {
-  font-size: var(--text-lg);
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 0.25rem;
-  line-height: 1.3;
-}
-
-.sidebar-bio {
-  font-size: var(--text-xs);
-  color: var(--color-text-tertiary);
-  margin-bottom: 2rem;
-}
 
 .sidebar-nav {
   display: flex;
@@ -146,23 +136,10 @@ strong {
   border-top: 1px solid var(--color-border);
 }
 
-.sidebar-social {
-  font-size: var(--text-sm);
-  color: var(--color-text-tertiary);
-  padding: 0.25rem 0.5rem;
-  margin-left: -0.5rem;
-  margin-right: -0.5rem;
-  transition: background var(--transition), color var(--transition);
-}
 
-.sidebar-social:hover {
-  background: var(--color-bg-hover);
-  color: var(--color-text);
-}
 
 .main {
   min-width: 0;
-  margin-left: var(--sidebar-width);
   flex: 1;
   padding: 0 3rem 3rem;
 }
@@ -221,11 +198,18 @@ strong {
   margin: 0;
 }
 
-.cover-github-btn {
+.cover-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .625rem;
+}
+
+.cover-link {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  margin-top: 0.625rem;
+  border-radius: 4px;
   padding: 0.25rem 0.75rem;
   font-size: var(--text-sm);
   font-weight: 500;
@@ -234,7 +218,7 @@ strong {
   transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
-.cover-github-btn:hover {
+.cover-link:hover {
   background: var(--color-bg-hover);
   color: var(--color-text);
   border-color: var(--color-border-strong);
@@ -253,7 +237,7 @@ strong {
   gap: 0.75rem;
   padding: 1rem 1.25rem;
   margin: 1.25rem 0;
-  background: #fbfbfa;
+  background: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
@@ -388,6 +372,8 @@ section[id] {
   gap: 1rem;
 }
 
+.gallery-card, .note-card { border-radius: 5px; }
+
 .gallery-card {
   border: 1px solid var(--color-border);
   overflow: hidden;
@@ -477,29 +463,33 @@ section[id] {
 /* ============================================
    Notes
    ============================================ */
-.notes-filters {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--color-border);
-  margin-bottom: 1rem;
+.notes-more {
+  border-radius: 4px;
+  margin-left: auto;
+  padding: .35rem .75rem;
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
 }
-
-.notes-filter-label {
-  font-size: var(--text-xs);
-  color: var(--color-text-tertiary);
-  font-weight: 500;
-}
-
-.notes-filters select {
+.notes-more:hover { background: var(--color-bg-hover); }
+.main.notes-archive { padding-top: 2rem; }
+.archive-filters { display: flex; flex-wrap: wrap; gap: .75rem; }
+.archive-filters:not(:empty) { margin-top: 1rem; }
+.archive-filters label { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.archive-filters select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.archive-filters select:focus:not(:focus-visible) { outline: none; }
+.archive-filters select {
+  border-radius: 4px;
+  padding: .3rem .5rem;
   font: inherit;
   color: var(--color-text);
   background: var(--color-bg);
-  border: 1px solid var(--color-border-strong);
-  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-border);
 }
+.notes-list { margin: 1rem 0; overflow-wrap: anywhere; }
+.notes-list .note-card { border-width: 0 0 1px; padding: 1.25rem .875rem; }
+.notes-list .note-card:hover { box-shadow: none; }
+.notes-list .note-title { font-size: var(--text-lg); }
+.note-summary { margin: 0; }
 
 .notes-grid {
   margin-top: 0.5rem;
@@ -534,7 +524,8 @@ section[id] {
   flex-wrap: wrap;
 }
 
-.note-type-badge {
+.note-tag {
+  border-radius: 3px;
   font-size: var(--text-xs);
   color: var(--color-text-secondary);
   background: var(--color-bg-secondary);
@@ -542,10 +533,6 @@ section[id] {
   font-weight: 500;
 }
 
-.note-rating {
-  font-size: var(--text-xs);
-  color: var(--color-text-tertiary);
-}
 
 .note-date {
   font-size: var(--text-xs);
@@ -635,10 +622,6 @@ a.contact-item:hover {
   }
 
 
-  .sidebar-name {
-    margin-bottom: 1rem;
-  }
-
   .sidebar-nav {
     flex-direction: row;
     gap: 0.5rem;
@@ -653,7 +636,7 @@ a.contact-item:hover {
   }
 
   .sidebar-footer {
-    display: none;
+    border: 0;
   }
 
   .main {
@@ -733,3 +716,45 @@ a.contact-item:hover {
   background: var(--color-bg-hover);
   color: var(--color-text);
 }
+
+.notes-more, .sidebar-link.active, .note-card:hover .note-title { color: var(--color-accent); }
+.note-tag { background: var(--color-tag); color: var(--color-accent); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.theme-toggle {
+  align-self: center;
+  padding: .35rem .65rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 5px;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--color-tag); }
+[data-theme="dark"] .cover-overlay { background: rgb(0 0 0 / 18%); }
+
+.home-layout .cover { margin-bottom: 2rem; }
+.home-layout .cover-image, .home-layout .cover-overlay { height: clamp(11rem, 19vw, 28rem); }
+.cover-title span { font-size: .7em; font-weight: 500; }
+.recent-notes .note-card {
+  flex-flow: row wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: .75rem .5rem;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+.recent-notes .note-card:hover { box-shadow: none; }
+.note-pin { font-size: .8em; }
+
+.bookmark-card { min-height: 9rem; }
+.bookmark-card .gallery-body { padding: 1.25rem; }
+
+.notes-archive-header { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+
+.notes-actions { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.notes-actions .notes-more { margin-left: 0; }
+
+.home-layout .cover-image { object-position: 50% 44%; }

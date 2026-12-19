@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Notes of A Chengren">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Notes 路 A Chengren</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=notion-link-1">
+</head>
+<body>
+  <div class="site-wrap">
+
+    <!-- Sidebar (same as homepage) -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <nav class="sidebar-nav">
+          <a href="../#about" class="sidebar-link">About</a>
+          <a href="../#works" class="sidebar-link">Works</a>
+          <a href="./" class="sidebar-link active" aria-current="page">Notes</a>
+          <a href="../#collections" class="sidebar-link">Collections</a>
+          <a href="../#contact" class="sidebar-link">Contact</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button type="button" class="theme-toggle" hidden>Dark mode</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main notes-archive">
+      <div class="notes-archive-header">
+        <h1>Notes</h1>
+        <a class="notes-more" href="https://achengren.notion.site/Blog-4c452899dc1d83bea7830119827a803f" target="_blank" rel="noopener">View in Notion ↗</a>
+      </div>
+      <div id="archive-filters" class="archive-filters"></div>
+      <div id="notes-container" class="notes-list" data-source="../assets/data/notes.json" data-archive></div>
+      <noscript>JavaScript is required to load notes.</noscript>
+    </main>
+  </div>
+  <script src="../assets/js/main.js?v=pin-3"></script>
+</body>
+</html>

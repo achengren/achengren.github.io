@@ -106,8 +106,9 @@ def extract_note(page):
         'type': gs(props.get('类型')),
         'rating': gs(props.get('评分')),
         'date': gd(props.get('日期')),
-        'comment': gt2(props.get('评论')),
+        'comment': gt2(props.get('摘要', props.get('评论'))),
         'tags': gms(props.get('标签')),
+        'pinned': bool(props.get('固定到首页', {}).get('checkbox')),
     }
 
 def main():
