@@ -755,3 +755,10 @@ a.contact-item:hover {
 
 .gallery-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: .5rem; }
 .gallery-date { color: var(--color-text-tertiary); font-size: var(--text-xs); white-space: nowrap; }
+
+.page-footer { flex-wrap: wrap; gap: .5rem 1.25rem; font-size: var(--text-xs); }
+.footer-links { display: flex; gap: 1rem; margin-left: auto; }
+.footer-links a:hover { color: var(--color-accent); }
+@media (max-width: 36rem) {
+  .footer-links { width: 100%; margin-left: 0; }
+}
