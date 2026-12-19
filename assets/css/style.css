@@ -65,25 +65,19 @@ strong {
    Layout: Sidebar + Main
    ============================================ */
 .site-wrap {
-  max-width: 84rem;
   margin-inline: auto;
   display: flex;
   min-height: 100vh;
 }
 
-.home-layout { max-width: none; }
 .home-layout .block-body p,
 .home-layout .cover-desc { font-size: .9375rem; }
 .home-layout .gallery-desc { font-size: .84375rem; }
 .intro-copy { max-width: 66ch; margin: .8rem 0 0; font-size: .9375rem; }
 .home-layout .gallery, .home-layout .notes-grid { max-width: none; }
 
-@media (min-width: 60.001rem) {
-  .home-layout .sidebar { width: clamp(11rem, 16%, 13rem); }
-}
-
 .sidebar {
-  width: min(var(--sidebar-width), 18%);
+  width: clamp(11rem, 16%, 13rem);
   flex-shrink: 0;
   align-self: flex-start;
   position: sticky;
