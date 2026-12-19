@@ -752,3 +752,6 @@ a.contact-item:hover {
 .notes-actions .notes-more { margin-left: 0; }
 
 .home-layout .cover-image { object-position: 50% 44%; }
+
+.gallery-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: .5rem; }
+.gallery-date { color: var(--color-text-tertiary); font-size: var(--text-xs); white-space: nowrap; }
