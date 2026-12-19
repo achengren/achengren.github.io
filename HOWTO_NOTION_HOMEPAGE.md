@@ -1,14 +1,14 @@
 # 将 Notion 笔记合集同步到个人主页
 
-在 Notion 编辑笔记。GitHub Actions 每两小时读取合集，在仓库中更新 assets/data/notes.json，有变化时提交并请求 GitHub Pages 构建。向 main 推送同步脚本或工作流变更、手动运行 Sync Notion Notes 也会执行相同流程。如果读取失败，部署会被跳过，线上继续使用上次成功发布的版本。仓库里的 JSON 用于本地预览。
+在 Notion 编辑笔记。GitHub Actions 每两小时读取合集，在 Actions 临时工作目录生成 assets/data/notes.json，然后打包并直接部署 GitHub Pages。向 main 推送任意代码变更、手动运行 Sync Notion Notes 也会执行相同流程。工作流不提交或推送 Git 数据。如果读取失败，部署会被跳过，线上继续使用上次成功发布的版本。仓库里的 JSON 用于本地预览。
 
 ## 首次启用或恢复
 
 1. 在 Notion 的 Blog 父页面的 Connections 中添加有 Read content 权限的 integration。
 2. 在 GitHub 仓库 Settings → Secrets and variables → Actions 中设置仓库 secret NOTION_TOKEN。脚本已内置 Blog 页面 ID。
-3. 将同步代码合入 main，在 Settings → Pages 选择从 main 根目录发布。
+3. 将同步代码合入 main，在 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。
 4. 打开 Actions → Sync Notion Notes。如果显示已停用，点击 Enable workflow，再从 main 运行 Run workflow。
-5. 检查 Fetch notes from Notion 输出的条数和 Publish changed notes 的结果。打开线上首页，在 Notes 中核对一条最近改过的标题。定时运行可能排队延迟。
+5. 检查 Fetch notes from Notion 输出的条数和 Deploy GitHub Pages 的结果。打开线上首页，在 Notes 中核对一条最近改过的标题。定时运行可能排队延迟。
 
 ## 同步范围
 

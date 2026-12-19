@@ -6,35 +6,44 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'scripts/fetch-notes.py'
-      - '.github/workflows/sync-notes.yml'
+
+permissions:
+  contents: read
 
 concurrency:
-  group: sync-notion-notes
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
-  sync:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pages: write
     steps:
       - uses: actions/checkout@v6
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Fetch notes from Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_ROOT_PAGE_ID: ${{ vars.NOTION_ROOT_PAGE_ID }}
         run: python3 scripts/fetch-notes.py
-      - name: Publish changed notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Stage website
         run: |
-          if git diff --quiet -- assets/data/notes.json; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/data/notes.json
-          git commit -m 'Sync notes from Notion'
-          git push
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          mkdir public
+          cp -r index.html assets bookmark notes public/
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
