@@ -55,7 +55,7 @@
     const grid = document.getElementById('notes-container');
     if (!grid) return;
     try {
-      const response = await fetch(grid.dataset.source);
+      const response = await fetch(grid.dataset.source, { cache: 'no-cache' });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const notes = await response.json();
       const archive = grid.hasAttribute('data-archive');
