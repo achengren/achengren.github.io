@@ -29,7 +29,7 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent       # 仓库 scripts/
 VAULT = SCRIPTS.parent                          # 仓库根目录
-OUT = VAULT / "bookmark" / "app.html"           # 导航页 = bookmark/app.html
+OUT = VAULT / "collections" / "bookmark" / "app.html"           # 导航页 = collections/bookmark/app.html
 EDGE_DEFAULT = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local")) / "Microsoft" / "Edge" / "User Data" / "Default"
 BOOKMARKS = EDGE_DEFAULT / "Bookmarks"
 FAVICONS = EDGE_DEFAULT / "Favicons"
@@ -335,8 +335,8 @@ HTML_TPL = r'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
 <title>收藏导航</title>
-<script src="../assets/js/theme.js"></script>
-<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../assets/css/theme.css">
 <style>
 :root{
   --accent:var(--color-accent);

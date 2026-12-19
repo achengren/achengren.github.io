@@ -29,7 +29,7 @@ jobs:
       - name: Stage website
         run: |
           mkdir public
-          cp -r index.html assets bookmark notes public/
+          cp -r index.html assets collections bookmark notes public/
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
