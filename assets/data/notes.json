@@ -3,11 +3,14 @@
     "id": "43a52899dc1d814aa29fd770c3d86c5e",
     "url": "https://achengren.notion.site/43a52899dc1d814aa29fd770c3d86c5e",
     "title": "计算机领域期刊评价方法的比较研究",
-    "type": "",
+    "type": "课程",
     "rating": "★★★",
     "date": "2026-12-18",
-    "comment": "在共同收录的 54 种人工智能期刊中，两种方法各选四本，只有一本重合。",
-    "tags": []
+    "comment": "",
+    "tags": [
+      "科技评价",
+      "文献计量"
+    ]
   },
   {
     "id": "38b52899dc1d80a79ab1d0528a31c20c",
@@ -17,6 +20,9 @@
     "rating": "★",
     "date": "2025-12-26",
     "comment": "",
-    "tags": []
+    "tags": [
+      "航空",
+      "空气动力学"
+    ]
   }
 ]
