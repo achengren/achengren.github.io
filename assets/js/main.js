@@ -68,7 +68,7 @@
       if (!archive || !notes.length) {
         const pinned = notes.filter(note => note.pinned)
           .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        render(archive ? [] : pinned.slice(0, 3));
+        render(archive ? [] : pinned.slice(0, 6));
         if (!archive && notes.length && !pinned.length) {
           grid.textContent = 'No pinned notes yet.';
         }
