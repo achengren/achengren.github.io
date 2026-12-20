@@ -4,6 +4,19 @@
   // ============================================================
   // Notes — loaded from assets/data/notes.json
   // ============================================================
+  const worksToggle = document.querySelector('.section-toggle');
+  const worksGallery = document.getElementById('works-gallery');
+  if (worksToggle && worksGallery) {
+    worksToggle.hidden = false;
+    worksToggle.addEventListener('click', () => {
+      const expanded = worksToggle.getAttribute('aria-expanded') === 'true';
+      worksGallery.hidden = expanded;
+      worksToggle.setAttribute('aria-expanded', String(!expanded));
+      worksToggle.setAttribute('aria-label', (expanded ? '展开' : '收起') + ' Little Projects');
+      worksToggle.textContent = expanded ? '▸' : '▾';
+    });
+  }
+
   function element(tag, className, text) {
     const el = document.createElement(tag);
     el.className = className;

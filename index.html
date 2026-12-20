@@ -44,7 +44,10 @@
         <img class="cover-image" src="assets/images/banner.jpg" alt="">
         <div class="cover-overlay"></div>
         <div class="cover-info">
-          <h1 class="cover-title" id="intro-name">A Chengren <span lang="zh-CN">· 阿诚仁</span></h1>
+          <div class="intro-text">
+          <div class="intro-heading">
+            <h1 class="cover-title" id="intro-name">A Chengren <span lang="zh-CN">· 阿诚仁</span></h1>
+          </div>
           <p class="cover-desc">Lifelong Learning</p>
           <p class="intro-copy">I study information management at Peking University in Beijing. Here I share the projects I build and notes on what I’m learning.</p>
           <div class="cover-links">
@@ -56,6 +59,8 @@
             </a>
             <a class="cover-link" href="mailto:achengren@yeah.net">achengren@yeah.net</a>
           </div>
+          </div>
+            <div id="xining-weather" class="weather-inline" role="group" aria-label="西宁天气" hidden></div>
         </div>
       </section>
 
@@ -83,10 +88,11 @@
       <!-- Works -->
       <section id="works" class="page-block">
         <div class="block-header">
+          <button class="section-toggle" type="button" aria-expanded="false" aria-controls="works-gallery" aria-label="展开 Little Projects" hidden>▸</button>
           <span class="block-emoji">💼</span>
-          <h2 class="block-title">Selected Works</h2>
+          <h2 class="block-title">Little Projects</h2>
         </div>
-        <div class="gallery">
+        <div class="gallery" id="works-gallery" hidden>
           <a href="https://achengren.github.io/Greece_Brain_drain/" class="gallery-card" target="_blank" rel="noopener">
             <div class="gallery-cover">
               <img class="gallery-thumb" src="assets/images/greece-thumb.png" alt="Greek Brain Drain" loading="lazy">
@@ -156,7 +162,7 @@
       <div class="divider section-divider"></div>
 
 
-      <!-- Collections -->
+<!-- Collections -->
       <section id="collections" class="page-block">
         <div class="block-header">
           <span class="block-emoji">🗂️</span>
@@ -217,5 +223,6 @@
 
   <script src="assets/js/main.js?v=tags-1"></script>
   <script src="assets/js/footer.js"></script>
+  <script src="assets/js/weather.js"></script>
 </body>
 </html>
