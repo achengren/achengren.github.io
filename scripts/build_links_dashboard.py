@@ -345,8 +345,8 @@ HTML_TPL = r'''<!DOCTYPE html>
   --bg:var(--color-bg); --bg-soft:var(--color-bg-secondary); --bg-cool:var(--color-bg-hover); --bg-white:var(--color-bg);
   --border:var(--color-border); --border-strong:var(--color-border-strong); --tile:var(--color-border);
   --shadow:0 1px 3px rgba(0,0,0,0.04);
-  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','HarmonyOS Sans SC',sans-serif;
-  --font-mono:ui-monospace,'SF Mono',Consolas,'JetBrains Mono',monospace;
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:var(--font-sans);
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--text);background:var(--bg);font-family:var(--font-sans);font-size:14px;line-height:1.6;

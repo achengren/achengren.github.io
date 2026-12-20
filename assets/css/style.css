@@ -518,14 +518,14 @@ section[id] {
   flex-wrap: wrap;
 }
 
-.note-tag {
-  border-radius: 3px;
+ .note-tag {
   font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  background: var(--color-bg-secondary);
-  padding: 0.125rem 0.5rem;
-  font-weight: 500;
+  color: var(--color-accent);
 }
+.note-tag:hover { text-decoration: underline; }
+.note-tags { font-size: var(--text-xs); line-height: 1.7; }
+.note-tag-divider { color: var(--color-text-tertiary); }
+
 
 
 .note-date {
@@ -712,7 +712,7 @@ a.contact-item:hover {
 }
 
 .notes-more, .sidebar-link.active, .note-card:hover .note-title { color: var(--color-accent); }
-.note-tag { background: var(--color-tag); color: var(--color-accent); }
+
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .theme-toggle {
   align-self: center;
@@ -762,3 +762,46 @@ a.contact-item:hover {
 @media (max-width: 36rem) {
   .footer-links { width: 100%; margin-left: 0; }
 }
+
+.recent-notes .note-meta { margin-left: auto; }
+
+.recent-notes .note-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+.recent-notes .note-tag {
+  background: var(--color-tag);
+  color: var(--color-accent);
+  border-radius: 3px;
+  padding: .125rem .5rem;
+  font-weight: 500;
+}
+.archive-tags { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1 1 100%; }
+.archive-tag-button {
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: .3rem .65rem;
+  cursor: pointer;
+}
+.archive-tag-button:hover, .archive-tag-button[aria-pressed="true"] {
+  background: var(--color-tag);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.archive-tags { overflow: hidden; position: relative; }
+.archive-tag-toggle { color: var(--color-accent); background: none; border: 0; padding: .25rem 0; font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.archive-tag-toggle:hover { text-decoration: underline; }
+
+.notes-archive .archive-tag-button { border-radius: 999px; }
+.notes-archive .note-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.notes-archive .note-tag {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--color-tag);
+  color: var(--color-accent);
+  padding: .15rem .65rem;
+  line-height: 1.6;
+}
+.notes-archive .note-tag-divider { display: none; }

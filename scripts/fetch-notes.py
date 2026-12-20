@@ -106,6 +106,7 @@ def extract_note(page):
         'type': gs(props.get('类型')),
         'rating': gs(props.get('评分')),
         'date': gd(props.get('日期')),
+        'created_at': page['created_time'],
         'comment': gt2(props.get('摘要', props.get('评论'))),
         'tags': gms(props.get('标签')),
         'pinned': bool(props.get('固定到首页', {}).get('checkbox')),
@@ -115,7 +116,7 @@ def main():
     print('Fetching notes from Notion...')
     pages = fetch_all()
     notes = [extract_note(p) for p in pages]
-    notes = sorted((n for n in notes if n['title'].strip()), key=lambda n: (n['date'], n['id']), reverse=True)
+    notes = sorted((n for n in notes if n['title'].strip()), key=lambda n: (n['created_at'], n['id']), reverse=True)
     temp = OUTPUT.with_suffix('.json.tmp')
     with temp.open('w', encoding='utf-8') as f:
         json.dump(notes, f, ensure_ascii=False, indent=2)
