@@ -794,11 +794,12 @@ a.contact-item:hover {
 .archive-tag-toggle { color: var(--color-accent); background: none; border: 0; padding: .25rem 0; font: inherit; font-size: var(--text-sm); cursor: pointer; }
 .archive-tag-toggle:hover { text-decoration: underline; }
 
-.notes-archive .archive-tag-button { border-radius: 999px; }
+.notes-archive .archive-tag-button { border-radius: 4px; box-shadow: 0 1px 3px rgb(0 0 0 / 10%); }
 .notes-archive .note-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .notes-archive .note-tag {
   display: inline-block;
-  border-radius: 999px;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
   background: var(--color-tag);
   color: var(--color-accent);
   padding: .15rem .65rem;
