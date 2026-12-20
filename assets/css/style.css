@@ -858,3 +858,69 @@ a.contact-item:hover {
   .weather-inline:not([hidden]) { justify-self: start; flex-wrap: wrap; align-items: center; padding: .65rem 1rem; }
   .weather-icon { font-size: 1.35rem; }
 }
+
+/* Sidebar portrait */
+.avatar-frame {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  margin: 0 auto 24px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.avatar-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.sidebar-toggle { display: none; }
+@media (min-width: 60.001rem) {
+  .sidebar {
+    overflow: hidden;
+    transition: width .28s ease, padding .28s ease;
+  }
+  .sidebar-inner { min-width: 8rem; transition: opacity .18s ease, visibility .18s ease, transform .28s ease; }
+  .sidebar-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: .75rem;
+    left: calc(clamp(11rem, 16vw, 13rem) - 2.75rem);
+    transition: left .28s ease, background .15s ease;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    color: var(--color-text-secondary);
+    background: transparent;
+    font: inherit;
+    font-size: 1.15rem;
+    cursor: pointer;
+    z-index: 100;
+  }
+  .sidebar-toggle:hover { color: var(--color-accent); background: var(--color-tag); }
+  [data-sidebar-collapsed="true"] .sidebar { width: 0; padding-inline: 0; }
+  [data-sidebar-collapsed="true"] .sidebar-toggle { left: .75rem; background: var(--color-bg); box-shadow: 0 1px 5px rgb(0 0 0 / 8%); }
+  [data-sidebar-collapsed="true"] .sidebar-inner { opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-1rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .sidebar-inner, .sidebar-toggle { transition: none; }
+}
+
+.template-list { margin-top: 1.5rem; }
+.template-entry {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+}
+.template-entry h2 { font-size: var(--text-lg); margin-bottom: .5rem; }
+.template-entry p { max-width: 76ch; font-size: var(--text-sm); }
+.template-entry .template-credit { font-size: var(--text-xs); }
+.template-credit a { color: var(--color-accent); }
+.template-credit a:hover { text-decoration: underline; }
+.template-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }

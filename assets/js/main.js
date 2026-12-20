@@ -204,6 +204,8 @@
         links.forEach((link) => {
           const match = link.getAttribute('href') === `#${activeId}`;
           link.classList.toggle('active', match);
+          if (match) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
         });
       }
     },
